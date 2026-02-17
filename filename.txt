@@ -1,0 +1,7 @@
+3|xxx|dsfggsdfg|12.5.333|0
+2|asfda|dfsgsdfg|12.5.333|0
+1|sdfg|dfsgsdfg|12.5.333|0
+4|vynest kos|vynest|2024-06-01T12:00:00Z|0
+5|xxx|ggg|2026-02-17|1
+6|podruhe|sadfsdf|2026-02-17|0
+7|vysát|vysát hodní patro|2026-02-17|1
