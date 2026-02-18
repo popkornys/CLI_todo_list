@@ -4,8 +4,9 @@
 #include <sstream>
 #include <ctime>
 
-
 using namespace std;
+
+const string TASK_FILE_PATH = "../filename.txt";
 
 struct Task {
     int Id;
@@ -15,12 +16,11 @@ struct Task {
     bool IsCompleted;
 };
 
-// Nejjednodušší způsob - jen dnešní datum
 string getTodayDate() {
-    time_t now = time(0);  // Získej aktuální čas
-    tm* local = localtime(&now);  // Převeď na lokální čas
+    time_t now = time(0);  // Get actual time
+    tm* local = localtime(&now);  // Convert to lacla time
 
-    char buffer[11];  // Buffer pro "YYYY-MM-DD\0"
+    char buffer[11];  // Buffer for "YYYY-MM-DD\0"
     strftime(buffer, 11, "%Y-%m-%d", local);
 
     return string(buffer);
@@ -57,7 +57,13 @@ int main(int argc, char* argv[]) {
     string FileContent;
     vector<Task> Tasks;
 
-    ifstream File("../filename.txt");
+    ifstream File(TASK_FILE_PATH);
+    if (!File.is_open()) {
+        // If file doesn't exist, create it
+        ofstream CreateFile(TASK_FILE_PATH);
+        CreateFile.close();
+    }
+
     while (getline(File, FileContent)) {
 
         // Split the line into parts using '|' as a delimiter
@@ -80,6 +86,7 @@ int main(int argc, char* argv[]) {
         // Add the Task to the vector
         Tasks.push_back(SingleTask);
     }
+    File.close();
 
     // Check the command and execute the corresponding action
     if (argv[1] == string("add")) {
@@ -90,9 +97,16 @@ int main(int argc, char* argv[]) {
             return 1;
         }
 
+        int maxId = 0;
+        for (const Task& task : Tasks) {
+            if (task.Id > maxId) {
+                maxId = task.Id;
+            }
+        }
+
         //Create new task
         Task NewTask;
-        NewTask.Id = Tasks.size() + 1;
+        NewTask.Id = maxId + 1;
         NewTask.Name = argv[2];
         NewTask.Description = argv[3];
         NewTask.CreationTime = getTodayDate();
@@ -118,11 +132,19 @@ int main(int argc, char* argv[]) {
 
         // Find the task with the given ID and mark it as completed
         int IdToComplete = stoi(argv[2]);
+        bool found = false;
+
         for (Task &task : Tasks) {
             if (task.Id == IdToComplete) {
-                task.IsCompleted = 1;
+                task.IsCompleted = true;
+                found = true;
+                cout << "Task " << IdToComplete << " marked as completed!" << endl;
                 break;
             }
+        }
+
+        if (!found) {
+            cout << "Task with ID " << IdToComplete << " not found!" << endl;
         }
     }
 
@@ -163,7 +185,7 @@ int main(int argc, char* argv[]) {
 
 
     // Write the updated tasks back to the file
-    ofstream MyFile("../filename.txt");
+    ofstream MyFile(TASK_FILE_PATH);
     if (MyFile.is_open()) {
         for (Task &task : Tasks) {
             MyFile << task.Id << "|" << task.Name << "|" << task.Description << "|" << task.CreationTime << "|" << task.IsCompleted << endl;

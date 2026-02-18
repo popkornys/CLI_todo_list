@@ -1,0 +1,126 @@
+# CLI TODO - Command Line Task Manager
+
+A simple, lightweight command-line TODO application written in C++26.
+
+## Features
+
+- ✅ Add tasks with name and description
+- ✅ List all tasks
+- ✅ Mark tasks as completed
+- ✅ Remove tasks
+- ✅ Persistent storage in text file
+- ✅ Simple and intuitive CLI interface
+
+## Requirements
+
+- C++26 compatible compiler (GCC 15.2.0 or later)
+- CMake 4.0 or later
+
+## Usage
+
+### Add a task
+
+```bash
+todo add "Buy groceries" "Milk, eggs, bread"
+
+
+List all tasks
+
+todo list
+ID | Name | Description | Date | Status
+---|------|-------------|------|--------
+1 | Buy groceries | Milk, eggs, bread | 2024-12-19 | in progress
+2 | Finish homework | Math assignment | 2024-12-19 | completed
+
+
+Mark task as completed
+todo complete 1
+
+
+Remove a task
+todo remove 2
+
+
+Show help
+todo help
+
+
+File Format
+
+Tasks are stored in tasks.txt in the following format:
+ID|Name|Description|CreationDate|IsCompleted
+
+Example:
+1|Buy milk|Get 2 liters|2024-12-19|0
+2|Homework|Math problems|2024-12-19|1
+
+IsCompleted: 0 = in progress, 1 = completed
+
+
+Potential Future Improvements
+
+Priority 1 (Essential Features)
+
+Edit tasks - Modify existing task name/description
+todo edit 1 "New name" "New description"
+
+Filter tasks - Show only completed or pending tasks
+todo list --completed
+todo list --pending
+
+Better formatting - Formatted table output with aligned columns
+Colored output - Green for completed, red for pending tasks
+
+Due dates - Add deadline support instead of just creation date
+todo add "Task" "Description" --due 2024-12-25
+
+
+Priority 2 (Nice to Have)
+
+Categories/Tags - Organize tasks by category
+todo add "Task" "Desc" --tag work
+todo list --tag personal
+
+Priority levels - Mark tasks as high/medium/low priority
+todo add "Task" "Desc" --priority high
+todo list --priority high
+
+Search functionality - Find tasks by keyword
+todo search "milk"
+
+Export/Import - Export tasks to JSON/CSV format
+todo export tasks.json
+todo import backup.json
+
+Statistics - Show task completion statistics
+todo stats
+# Output: 5 completed, 3 pending, 62.5% completion rate
+
+
+Priority 3 (Advanced Features)
+
+Multiple task lists - Support for different task files
+todo --file work.txt list
+todo --file personal.txt add "Task" "Desc"
+
+Undo/Redo - Revert last action
+todo undo
+
+Recurring tasks - Daily/weekly/monthly repeating tasks
+todo add "Workout" "30 min exercise" --repeat daily
+
+Notifications - Desktop notifications for due tasks
+Cloud sync - Synchronize tasks across devices
+Subtasks - Break down tasks into smaller steps
+todo add-subtask 1 "Buy milk"
+todo add-subtask 1 "Buy eggs"
+
+Task notes - Add additional notes to tasks
+todo note 1 "Remember to check expiration date"
+
+Time tracking - Track time spent on tasks
+todo start 1  # Start timer
+todo stop 1   # Stop timer
+
+Contributing
+Contributions are welcome! Please feel free to submit a Pull Request.
